@@ -1,13 +1,16 @@
 from pathlib import Path
 import re
-from  fastapi import FastAPI, HTTPException
+
+from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse, HTMLResponse
 from fastapi.staticfiles import StaticFiles
 
 from parser import parse_identifier
-from schemas import CheckRequest, CheckResponse, ParsedIdentifier,SummaryCounts
-BASE_DIR=Path(__file__).resolve().parent
-STATIC_DIR=BASE_DIR / "static"
+from schemas import CheckRequest, CheckResponse, ParsedIdentifier, SummaryCounts
+
+BASE_DIR = Path(__file__).resolve().parent
+STATIC_DIR = BASE_DIR / "static"
+
 app = FastAPI(
     title="FileSure CIN & LLPIN Checker",
     description="Validate and decode Indian 21-character CINs and LLPINs with detailed field-level diagnostics.",
